@@ -1,0 +1,20 @@
+{
+  "overview": "An idle city-builder game where you earn gold and silver over time and spend them to construct houses, cars, and shops. Buildings generate passive income, which unlocks bigger structures in a satisfying progression loop — all wrapped in a dark GTA-inspired aesthetic.",
+  "features": [
+    "Passive idle income — gold and silver accrue every second",
+    "9 purchasable buildings: 3 house types, 3 car types, 3 shop types",
+    "Building grid inventory with sell option for 80% refund",
+    "Income multipliers — more buildings = faster earnings",
+    "Dark cinematic UI with gold/silver color scheme",
+    "Persistent game state saved to backend across sessions"
+  ],
+  "category": "game",
+  "tags": [
+    "game",
+    "idle",
+    "city-builder",
+    "strategy",
+    "resource-management"
+  ],
+  "last_updated": "2026-04-08T15:46:09.174Z"
+}

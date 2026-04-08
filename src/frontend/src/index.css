@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.375rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.84 0.22 99;
+    --primary-foreground: 0.15 0 0;
+
+    --secondary: 0.82 0.08 58;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.5 0.24 35;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.84 0.22 99;
+
+    --chart-1: 0.84 0.22 99;
+    --chart-2: 0.82 0.08 58;
+    --chart-3: 0.5 0.24 35;
+    --chart-4: 0.65 0.22 40;
+    --chart-5: 0.55 0.22 25;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.84 0.22 99;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.84 0.22 99;
+
+    --gold: 0.84 0.22 99;
+    --silver: 0.82 0.08 58;
+    --crime-red: 0.5 0.24 35;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.15 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.84 0.22 99;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.82 0.08 58;
+    --secondary-foreground: 0.92 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.5 0.24 35;
+    --accent-foreground: 0.92 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.84 0.22 99;
+
+    --chart-1: 0.84 0.22 99;
+    --chart-2: 0.82 0.08 58;
+    --chart-3: 0.5 0.24 35;
+    --chart-4: 0.65 0.19 22;
+    --chart-5: 0.55 0.22 25;
+
+    --sidebar: 0.15 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.84 0.22 99;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.92 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.84 0.22 99;
+
+    --gold: 0.84 0.22 99;
+    --silver: 0.82 0.08 58;
+    --crime-red: 0.5 0.24 35;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "DM Sans";
+    src: url("/assets/fonts/DMSans.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-silver {
+    color: oklch(var(--silver));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-silver {
+    background-color: oklch(var(--silver));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-silver {
+    border-color: oklch(var(--silver));
+  }
+
+  .income-tick {
+    animation: none;
+  }
+
+  .purchase-pulse {
+    animation: none;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 12px 0 oklch(var(--gold) / 0.4);
+  }
+
+  @keyframes income-tick {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes purchase-pulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .income-tick {
+      animation: income-tick 0.6s ease-out;
+    }
+
+    .purchase-pulse {
+      animation: purchase-pulse 0.4s ease-out;
+    }
+  }
+}

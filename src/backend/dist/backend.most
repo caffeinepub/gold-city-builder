@@ -1,0 +1,47 @@
+// Version: 1.0.0
+type BuildingId__31169591 = Nat;
+type BuildingKind__1015752567 =
+  {
+    #Boutique;
+    #ConvenienceStore;
+    #Mall;
+    #MansionHouse;
+    #MediumHouse;
+    #Muscle;
+    #Sedan;
+    #SmallHouse;
+    #Supercar
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OwnedBuilding__851225633 =
+  {
+    id : BuildingId__31169591;
+    kind : BuildingKind__1015752567;
+    purchasedAt : Timestamp__301639476
+  };
+type PlayerState__973285006 =
+  {
+    buildings : [OwnedBuilding__851225633];
+    gold : Nat;
+    lastCollectedAt : Timestamp__301639476;
+    silver : Nat
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+actor {
+  stable nextBuildingId : {var value : BuildingId__31169591};
+  stable var nextBuildingIdValue : Nat;
+  stable players :
+    {
+      var root : Node__46230540<UserId__158757552, PlayerState__973285006>;
+      var size : Nat__490723111
+    }
+};

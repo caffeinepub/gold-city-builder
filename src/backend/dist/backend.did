@@ -1,0 +1,61 @@
+type Timestamp = int;
+type SellResult = 
+ variant {
+   buildingNotOwned;
+   ok: PlayerState;
+ };
+type PurchaseResult = 
+ variant {
+   buildingNotFound;
+   insufficientFunds:
+    record {
+      hasGold: nat;
+      hasSilver: nat;
+      requiredGold: nat;
+      requiredSilver: nat;
+    };
+   ok: PlayerState;
+ };
+type PlayerState = 
+ record {
+   buildings: vec OwnedBuilding;
+   gold: nat;
+   lastCollectedAt: Timestamp;
+   silver: nat;
+ };
+type OwnedBuilding = 
+ record {
+   id: BuildingId;
+   kind: BuildingKind;
+   purchasedAt: Timestamp;
+ };
+type BuildingKind = 
+ variant {
+   Boutique;
+   ConvenienceStore;
+   Mall;
+   MansionHouse;
+   MediumHouse;
+   Muscle;
+   Sedan;
+   SmallHouse;
+   Supercar;
+ };
+type BuildingId = nat;
+type BuildingDef = 
+ record {
+   description: text;
+   goldCost: nat;
+   goldIncomeBonus: nat;
+   kind: BuildingKind;
+   name: text;
+   silverCost: nat;
+   silverIncomeBonus: nat;
+ };
+service : {
+  collectIncome: () -> (PlayerState);
+  getCatalog: () -> (vec BuildingDef) query;
+  getState: () -> (PlayerState);
+  purchaseBuilding: (kind: BuildingKind) -> (PurchaseResult);
+  sellBuilding: (buildingId: BuildingId) -> (SellResult);
+}
